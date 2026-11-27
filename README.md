@@ -26,14 +26,18 @@ Front local : http://localhost:5180/ (proxy `/api` → `:8000`).
 1. Importe le repo GitHub `alerte` dans Vercel.
 2. **Root Directory** = `web`
 3. Build : `npm run build` · Output : `dist`
-4. Variable d’environnement :
-   - `VITE_API_URL` = URL **publique** de ton API  
-     (ex. tunnel Cloudflare/ngrok vers ton PC `:8000`, ou plus tard ton VPS Windows)
+4. (Optionnel) `VITE_API_URL` = URL publique de l’API  
 5. Deploy.
 
-Tant que `VITE_API_URL` pointe vers une API joignable + MT5 ouvert, le front Vercel fonctionne.
+Tu peux aussi coller l’URL API dans **Compte → URL API** (sans redéployer).
 
-> Sans tunnel / URL publique, Vercel ne peut pas atteindre `localhost` de ton PC.
+### Tunnel Cloudflare (URL fixe)
+
+Voir `scripts/tunnel/README.md`.
+
+- Tunnel **quick** : URL change à chaque lancement  
+- Tunnel **nommé** : URL fixe (`api.tondomaine.com`) + service Windows  
+- PC **éteint** → API offline (il faut un VPS Windows pour le 24/7)
 
 ## Auth locale (rappel)
 

@@ -1,9 +1,59 @@
 const TOKEN_KEY = 'alerte.apiToken.v1'
+const API_URL_KEY = 'alerte.apiUrl.v1'
 
-/** Base API : vide en local (proxy Vite) ; sur Vercel = VITE_API_URL */
+/**
+ * Base API, par priorité :
+ * 1) localStorage (Compte → URL API) — changeable sans redéployer Vercel
+ * 2) window.__ALERTE_API_URL__
+ * 3) VITE_API_URL (build Vercel)
+ * 4) vide = même origine / proxy Vite local
+ */
 export function getApiBase() {
-  const raw = String(import.meta.env.VITE_API_URL || '').trim().replace(/\/$/, '')
-  return raw
+  try {
+    const stored = String(localStorage.getItem(API_URL_KEY) || '')
+      .trim()
+      .replace(/\/$/, '')
+    if (stored) return stored
+  } catch {
+    /* ignore */
+  }
+  try {
+    const win = String(window.__ALERTE_API_URL__ || '')
+      .trim()
+      .replace(/\/$/, '')
+    if (win) return win
+  } catch {
+    /* ignore */
+  }
+  return String(import.meta.env.VITE_API_URL || '')
+    .trim()
+    .replace(/\/$/, '')
+}
+
+export function getStoredApiUrl() {
+  try {
+    return String(localStorage.getItem(API_URL_KEY) || '').trim()
+  } catch {
+    return ''
+  }
+}
+
+export function setStoredApiUrl(url) {
+  const clean = String(url || '')
+    .trim()
+    .replace(/\/$/, '')
+  try {
+    if (clean) localStorage.setItem(API_URL_KEY, clean)
+    else localStorage.removeItem(API_URL_KEY)
+  } catch {
+    /* ignore */
+  }
+  try {
+    window.dispatchEvent(new CustomEvent('alerte:api-url', { detail: clean }))
+  } catch {
+    /* ignore */
+  }
+  return clean
 }
 
 export function apiUrl(path) {

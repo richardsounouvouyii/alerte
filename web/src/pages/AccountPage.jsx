@@ -6,7 +6,7 @@ import Row from '../components/ui/Row'
 import { useAuth } from '../context/AuthContext'
 import { useMarket } from '../context/MarketContext'
 import { useToast } from '../context/ToastContext'
-import { getJson, postJson } from '../lib/api'
+import { getApiBase, getJson, getStoredApiUrl, postJson, setStoredApiUrl } from '../lib/api'
 import { loadManageSettings, saveManageSettings } from '../lib/manageSettings'
 import { loadSemiAuto, loadSemiAutoSkips, saveSemiAuto } from '../lib/semiAuto'
 
@@ -44,6 +44,7 @@ export default function AccountPage() {
   const [semiSkips, setSemiSkips] = useState(() => loadSemiAutoSkips())
   const [reliability, setReliability] = useState(null)
   const [auditFilter, setAuditFilter] = useState({ action: '', mode: 'all', ok: 'all' })
+  const [apiUrlDraft, setApiUrlDraft] = useState(() => getStoredApiUrl() || getApiBase())
 
   useEffect(() => {
     let cancelled = false
@@ -475,6 +476,56 @@ export default function AccountPage() {
           <Row label="Statut API" value={online ? 'connecté' : 'déconnecté'} />
           <Row label="Push WS" value={wsConnected ? 'actif' : 'polling'} />
         </div>
+      </Panel>
+
+      <Panel title="URL API (Vercel → ton PC)" icon={<Server className="size-4 text-warning" />}>
+        <p className="mb-2 text-xs text-base-content/55">
+          Colle ici l’URL du tunnel Cloudflare (fixe ou temporaire). Enregistré sur cet appareil —
+          <strong> pas besoin de redéployer Vercel</strong> à chaque changement.
+        </p>
+        <p className="mb-2 mono text-[10px] text-base-content/40">
+          Actuelle : {getApiBase() || '(local / proxy Vite)'}
+        </p>
+        <form
+          className="space-y-2"
+          onSubmit={(e) => {
+            e.preventDefault()
+            const saved = setStoredApiUrl(apiUrlDraft)
+            showToast(
+              saved
+                ? `API URL enregistrée — recharge la page`
+                : 'URL effacée — retour proxy / VITE_API_URL',
+              { tone: 'success' },
+            )
+            window.setTimeout(() => window.location.reload(), 600)
+          }}
+        >
+          <input
+            type="url"
+            className="input input-bordered input-sm w-full mono text-xs"
+            placeholder="https://xxx.trycloudflare.com ou https://api.tondomaine.com"
+            value={apiUrlDraft}
+            onChange={(e) => setApiUrlDraft(e.target.value)}
+            autoComplete="off"
+          />
+          <div className="flex flex-wrap gap-2">
+            <button type="submit" className="btn btn-primary btn-sm">
+              Enregistrer URL API
+            </button>
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => {
+                setApiUrlDraft('')
+                setStoredApiUrl('')
+                showToast('URL effacée — recharge…', { tone: 'info' })
+                window.setTimeout(() => window.location.reload(), 600)
+              }}
+            >
+              Effacer
+            </button>
+          </div>
+        </form>
       </Panel>
 
       <Panel title="Audit Live (serveur)" icon={<ShieldCheck className="size-4 text-primary" />}>
