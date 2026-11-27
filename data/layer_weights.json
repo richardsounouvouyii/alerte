@@ -1,0 +1,167 @@
+{
+  "weights": {
+    "adx": 0.65,
+    "asian_range": 0.65,
+    "bollinger": 0.65,
+    "bos_choch": 1.911,
+    "breaker": 1.0,
+    "candles": 0.65,
+    "correlation": 1.039,
+    "cot_sentiment": 0.95,
+    "displacement": 1.0,
+    "fibonacci": 0.65,
+    "fvg": 1.044,
+    "h1": 1.729,
+    "heikin_ashi": 0.65,
+    "ichimoku": 0.65,
+    "killzone": 1.107,
+    "liquidity_sweep": 0.988,
+    "m15": 1.222,
+    "macd": 0.65,
+    "momentum_m5": 0.986,
+    "news": 1.215,
+    "order_block": 1.044,
+    "pivots": 1.0,
+    "premium_discount": 0.45,
+    "psychological": 0.65,
+    "rsi_divergence": 0.65,
+    "session": 1.912,
+    "spread": 1.18,
+    "stochastic": 0.45,
+    "support_resistance": 1.158,
+    "volume_m5": 0.45,
+    "volume_profile": 1.0,
+    "vwap": 1.044
+  },
+  "updated_utc": "2026-11-27T16:05:09.517985+00:00",
+  "meta": {
+    "samples": 77,
+    "samples_all": 141,
+    "wins": 65,
+    "losses": 12,
+    "method": "sklearn_logreg_recency",
+    "layers_used": [
+      "adx",
+      "asian_range",
+      "bollinger",
+      "bos_choch",
+      "breaker",
+      "candles",
+      "correlation",
+      "displacement",
+      "fibonacci",
+      "fvg",
+      "h1",
+      "heikin_ashi",
+      "ichimoku",
+      "killzone",
+      "liquidity_sweep",
+      "m15",
+      "macd",
+      "momentum_m5",
+      "news",
+      "order_block",
+      "pivots",
+      "premium_discount",
+      "psychological",
+      "rsi_divergence",
+      "session",
+      "spread",
+      "stochastic",
+      "support_resistance",
+      "volume_m5",
+      "volume_profile",
+      "vwap"
+    ],
+    "muted_layers": [],
+    "noisy_cap": 0.65,
+    "core_floor": 0.95,
+    "focus_min_score": 11,
+    "layer_quality": [
+      {
+        "layer": "volume_m5",
+        "delta": -1.4,
+        "noisy": false,
+        "core": false,
+        "hint": "bruyante"
+      },
+      {
+        "layer": "premium_discount",
+        "delta": -0.277,
+        "noisy": false,
+        "core": false,
+        "hint": "bruyante"
+      },
+      {
+        "layer": "stochastic",
+        "delta": -0.231,
+        "noisy": true,
+        "core": false,
+        "hint": "bruyante"
+      },
+      {
+        "layer": "liquidity_sweep",
+        "delta": -0.092,
+        "noisy": false,
+        "core": false,
+        "hint": "neutre"
+      },
+      {
+        "layer": "psychological",
+        "delta": -0.092,
+        "noisy": true,
+        "core": false,
+        "hint": "neutre"
+      },
+      {
+        "layer": "news",
+        "delta": -0.077,
+        "noisy": false,
+        "core": true,
+        "hint": "neutre"
+      },
+      {
+        "layer": "rsi_divergence",
+        "delta": -0.031,
+        "noisy": true,
+        "core": false,
+        "hint": "neutre"
+      },
+      {
+        "layer": "bollinger",
+        "delta": 0.0,
+        "noisy": true,
+        "core": false,
+        "hint": "neutre"
+      },
+      {
+        "layer": "breaker",
+        "delta": 0.0,
+        "noisy": false,
+        "core": false,
+        "hint": "neutre"
+      },
+      {
+        "layer": "displacement",
+        "delta": 0.0,
+        "noisy": false,
+        "core": false,
+        "hint": "neutre"
+      },
+      {
+        "layer": "fibonacci",
+        "delta": 0.0,
+        "noisy": true,
+        "core": false,
+        "hint": "neutre"
+      },
+      {
+        "layer": "pivots",
+        "delta": 0.0,
+        "noisy": false,
+        "core": false,
+        "hint": "neutre"
+      }
+    ]
+  }
+}
