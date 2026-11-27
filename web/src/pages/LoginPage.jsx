@@ -3,6 +3,7 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { Eye, EyeOff, LogIn, ShieldCheck } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
+import { getApiBase, getStoredApiUrl, setStoredApiUrl } from '../lib/api'
 
 export default function LoginPage() {
   const navigate = useNavigate()
@@ -14,10 +15,14 @@ export default function LoginPage() {
   const [livePassword, setLivePassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [showLivePassword, setShowLivePassword] = useState(false)
+  const [apiUrl, setApiUrl] = useState(() => getStoredApiUrl() || getApiBase())
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
   const from = location.state?.from?.pathname || '/signal'
+  const onVercel =
+    typeof window !== 'undefined' &&
+    !/localhost|127\.0\.0\.1/.test(window.location.hostname)
 
   if (authReady && isLoggedIn) {
     return <Navigate to={from} replace />
@@ -30,6 +35,15 @@ export default function LoginPage() {
     if (!cleanEmail) {
       setError('Email requis')
       return
+    }
+    // Sur Vercel : enregistrer l’URL tunnel avant d’appeler l’API
+    if (apiUrl.trim()) {
+      const prev = getApiBase()
+      const next = setStoredApiUrl(apiUrl)
+      if (next !== prev) {
+        window.location.reload()
+        return
+      }
     }
     setBusy(true)
     try {
@@ -71,6 +85,26 @@ export default function LoginPage() {
       </div>
 
       <form className="space-y-3" onSubmit={onSubmit}>
+        {onVercel || apiUrl ? (
+          <label className="form-control w-full">
+            <span className="mb-1 text-xs text-base-content/50">
+              URL API (tunnel vers ton PC)
+            </span>
+            <input
+              type="url"
+              className="input input-bordered w-full bg-base-200 mono text-xs"
+              placeholder="https://xxxx.trycloudflare.com"
+              value={apiUrl}
+              onChange={(e) => setApiUrl(e.target.value)}
+              autoComplete="off"
+              required={onVercel}
+            />
+            <span className="mt-1 text-[10px] text-base-content/45">
+              PC allumé + API :8000 + tunnel Cloudflare. Pas besoin de redéployer Vercel.
+            </span>
+          </label>
+        ) : null}
+
         <label className="form-control w-full">
           <span className="mb-1 text-xs text-base-content/50">Email</span>
           <input
