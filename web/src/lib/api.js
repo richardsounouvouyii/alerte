@@ -1,5 +1,32 @@
-const API = ''
 const TOKEN_KEY = 'alerte.apiToken.v1'
+
+/** Base API : vide en local (proxy Vite) ; sur Vercel = VITE_API_URL */
+export function getApiBase() {
+  const raw = String(import.meta.env.VITE_API_URL || '').trim().replace(/\/$/, '')
+  return raw
+}
+
+export function apiUrl(path) {
+  const p = path.startsWith('/') ? path : `/${path}`
+  return `${getApiBase()}${p}`
+}
+
+/** WebSocket live — même host que l’API (Vercel → PC/tunnel). */
+export function getWsLiveUrl(token) {
+  const base = getApiBase()
+  const q = `token=${encodeURIComponent(token || '')}`
+  if (base) {
+    try {
+      const u = new URL(base)
+      const proto = u.protocol === 'https:' ? 'wss' : 'ws'
+      return `${proto}://${u.host}/api/ws/live?${q}`
+    } catch {
+      /* fallback below */
+    }
+  }
+  const proto = window.location.protocol === 'https:' ? 'wss' : 'ws'
+  return `${proto}://${window.location.host}/api/ws/live?${q}`
+}
 
 export function getApiToken() {
   try {
@@ -99,13 +126,13 @@ async function throwApiError(res) {
 }
 
 export async function getJson(path) {
-  const res = await fetch(`${API}${path}`, { headers: authHeaders() })
+  const res = await fetch(apiUrl(path), { headers: authHeaders() })
   if (!res.ok) await throwApiError(res)
   return res.json()
 }
 
 export async function postJson(path, body = {}) {
-  const res = await fetch(`${API}${path}`, {
+  const res = await fetch(apiUrl(path), {
     method: 'POST',
     headers: authHeaders({ 'Content-Type': 'application/json' }),
     body: JSON.stringify(body),

@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { getApiToken, getJson, postJson } from '../lib/api'
+import { getApiToken, getJson, getWsLiveUrl, postJson } from '../lib/api'
 import { playConfidentChime, playSuggestChime } from '../lib/alertSound'
 import {
   fingerprintSuggestion,
@@ -291,8 +291,7 @@ export function MarketProvider({ children }) {
     const token = getApiToken()
     if (!token) return undefined
 
-    const proto = window.location.protocol === 'https:' ? 'wss' : 'ws'
-    const url = `${proto}://${window.location.host}/api/ws/live?token=${encodeURIComponent(token)}`
+    const url = getWsLiveUrl(token)
     let ws
     let retryTimer
     let stopped = false
