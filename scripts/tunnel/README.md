@@ -28,13 +28,14 @@ Le script :
 3. Relie le DNS `api.TONDOMAINE.com` → tunnel
 4. Écrit `config.yml`
 
-Puis :
+Puis (PowerShell **Administrateur**) — tunnel + MT5 + API au démarrage :
 
 ```powershell
-.\install-service.ps1
+cd D:\workspaces\alerte\scripts\startup
+.\install-autostart.ps1
 ```
 
-Le tunnel démarre avec Windows (tant que le PC est allumé).
+Service `cloudflared` + tâche `AlerteAutoStart` (login Windows). `config.yml` reste local (non versionné).
 
 ## URL à coller
 

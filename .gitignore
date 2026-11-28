@@ -4,6 +4,9 @@ data/*.db
 data/*.db-*
 !data/.gitkeep
 
+# Tunnel local (machine-specific)
+scripts/tunnel/config.yml
+
 # Python
 .venv/
 __pycache__/
